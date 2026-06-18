@@ -1619,6 +1619,35 @@
       btn.dataset.val = val;
     }
 
+    function collectAnswers() {
+      const fields = [];
+      document.querySelectorAll('#questionnaire .form-group').forEach(group => {
+        const labelEl = group.querySelector(':scope > label');
+        if (!labelEl) return;
+        const label = labelEl.textContent.replace(/\*/g, '').trim();
+        let value = '';
+
+        const checkedInputs = group.querySelectorAll('input[type="radio"]:checked, input[type="checkbox"]:checked');
+        const scale = group.querySelector('.scale-btn.selected');
+
+        if (group.querySelector('#consent')) {
+          value = group.querySelector('#consent').checked ? 'Agreed' : '';
+        } else if (checkedInputs.length) {
+          value = Array.from(checkedInputs)
+            .map(i => (i.closest('label') ? i.closest('label').textContent.trim() : i.value))
+            .join(', ');
+        } else if (scale) {
+          value = scale.dataset.val || scale.textContent.trim();
+        } else {
+          const field = group.querySelector('input:not([type="radio"]):not([type="checkbox"]), select, textarea');
+          if (field) value = (field.value || '').trim();
+        }
+
+        if (label && value) fields.push({ label, value });
+      });
+      return fields;
+    }
+
     function submitForm() {
       const consent = document.getElementById('consent');
       if (!consent.checked) {
@@ -1626,6 +1655,15 @@
         consent.focus();
         return;
       }
+
+      // Text the submitted application details to Clay's phone.
+      const fields = collectAnswers();
+      fetch('/api/schedule-call', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ fields }),
+      }).catch(() => { /* don't block the confirmation on a notification failure */ });
+
       document.getElementById('panel-5').classList.remove('active');
       document.getElementById('q-success').classList.add('show');
       document.querySelectorAll('.q-progress, .q-step-label').forEach(el => el.style.display = 'none');
