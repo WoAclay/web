@@ -1485,7 +1485,10 @@
         <div class="q-success" id="q-success">
           <div class="check">✦</div>
           <h3>Application received.</h3>
-          <p>Clay reviews every application personally. You'll hear back within 48 hours with a link to schedule your free 30-minute intro call. No payment required until you decide it's the right fit.</p>
+          <p>Your details are on their way to Clay. If your email app just opened, simply press <strong>send</strong> to deliver your application — Clay reads every one personally and will reply to you directly, usually within 48 hours.</p>
+          <p style="margin-top:1.1rem;">
+            <a id="email-clay-btn" href="mailto:claymatias01@gmail.com" class="btn-gold" style="display:inline-block;">📧 Send My Application to Clay</a>
+          </p>
           <p style="margin-top:0.8rem; color:var(--jade);">Prefer to talk sooner? Text or call <a href="sms:+17029065769?&amp;body=Hi%20Clay%21%20I%20just%20submitted%20my%20application%20on%20the%20Clay%20Fitness%20website." style="color:var(--jade); font-weight:600;">(702) 906-5769</a> or email <a href="mailto:claymatias01@gmail.com" style="color:var(--jade); font-weight:600;">claymatias01@gmail.com</a>.</p>
         </div>
       </div>
@@ -1663,6 +1666,84 @@
     }
 
     const applicationForm = document.getElementById('application-form');
+
+    // ── Email delivery ──────────────────────────────────────────────
+    // Every submission is stored in Netlify Forms, but to put the client's
+    // information straight into Clay's inbox (so he can simply hit reply),
+    // we also compose a pre-filled email of all their answers addressed to
+    // the booking address. It is sent from the applicant's own email, so
+    // Clay's reply goes directly back to them.
+    const BOOKING_EMAIL = 'claymatias01@gmail.com';
+    const SKIP_FIELDS = ['form-name', 'subject', 'bot-field'];
+
+    function prettify(name) {
+      return name.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+    }
+
+    // The human-readable question text for a field (its visible <label>).
+    function questionLabel(name) {
+      const el = applicationForm.querySelector('[name="' + name + '"]');
+      const group = el && el.closest('.form-group');
+      const lab = group && group.querySelector('label');
+      if (lab) return lab.textContent.replace(/\*/g, '').replace(/\s+/g, ' ').trim();
+      return prettify(name);
+    }
+
+    // The readable text of a selected radio/checkbox option (not its code value).
+    function optionLabel(name, value) {
+      const inputs = applicationForm.querySelectorAll('input[name="' + name + '"]');
+      for (const input of inputs) {
+        if (input.value === value && input.closest('label')) {
+          return input.closest('label').textContent.replace(/\s+/g, ' ').trim();
+        }
+      }
+      return value;
+    }
+
+    // Build a readable list of every answered question.
+    function buildAnswers() {
+      const fd = new FormData(applicationForm);
+      const seen = new Set();
+      const lines = [];
+      applicationForm.querySelectorAll('input, select, textarea').forEach(el => {
+        const name = el.name;
+        if (!name || seen.has(name) || SKIP_FIELDS.includes(name)) return;
+        seen.add(name);
+        let value = '';
+        if (el.type === 'radio') {
+          const v = fd.get(name);
+          value = v ? optionLabel(name, v) : '';
+        } else if (el.type === 'checkbox') {
+          if (name === 'consent') {
+            value = el.checked ? 'Yes' : '';
+          } else {
+            value = fd.getAll(name).map(v => optionLabel(name, v)).join(', ');
+          }
+        } else {
+          value = (fd.get(name) || '').toString().trim();
+        }
+        if (value) lines.push(questionLabel(name) + ':\n  ' + value);
+      });
+      return lines.join('\n\n');
+    }
+
+    // Compose the mailto link that delivers the application to Clay's inbox.
+    function buildApplicationMailto() {
+      const get = n => (applicationForm.querySelector('[name="' + n + '"]') || {}).value || '';
+      const who = (get('first_name') + ' ' + get('last_name')).trim() || 'New applicant';
+      const email = get('email').trim();
+      const phone = get('phone').trim();
+      const subject = '3-Month Program Application — ' + who;
+      let body = 'New application submitted from the Clay Fitness website.\n\n';
+      body += 'Reply directly to this client at: ' + (email || 'see below');
+      if (phone) body += '  ·  ' + phone;
+      body += '\n\n========================================\n\n';
+      body += buildAnswers();
+      return 'mailto:' + BOOKING_EMAIL +
+        '?subject=' + encodeURIComponent(subject) +
+        '&body=' + encodeURIComponent(body);
+    }
+
     applicationForm.addEventListener('submit', async (e) => {
       e.preventDefault();
 
@@ -1678,6 +1759,9 @@
       submitBtn.disabled = true;
       submitBtn.textContent = 'Sending…';
 
+      // Build the email before the form is hidden, while all fields are readable.
+      const mailtoUrl = buildApplicationMailto();
+
       try {
         const response = await fetch('/', {
           method: 'POST',
@@ -1686,10 +1770,16 @@
         });
         if (!response.ok) throw new Error('Network response was not ok');
 
+        // Point the success-screen button at the pre-filled email…
+        document.getElementById('email-clay-btn').href = mailtoUrl;
+
         applicationForm.style.display = 'none';
         document.getElementById('q-success').classList.add('show');
         document.querySelectorAll('.q-progress, .q-step-label').forEach(el => el.style.display = 'none');
         document.getElementById('questionnaire').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+        // …and open the client's email app so the details reach Clay's inbox.
+        setTimeout(() => { window.location.href = mailtoUrl; }, 700);
       } catch (err) {
         submitBtn.disabled = false;
         submitBtn.textContent = 'Submit Application →';

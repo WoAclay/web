@@ -22,14 +22,24 @@ screen offers text, call, and email.
 
 ## Application form
 
-The 3-month program application is a [Netlify Form](https://docs.netlify.com/forms/setup/)
-named `application`. Submissions are captured in the Netlify dashboard under
-**Forms**, with the applicant's email set as the reply-to address.
+The 3-month program application sends every applicant's answers straight to the
+booking inbox, **claymatias01@gmail.com**, so Clay can reply to each person directly.
 
-To receive an email every time someone applies, open the Netlify dashboard →
-**Project configuration → Notifications → Form submission notifications**, add an
-**email notification** for the `application` form, and point it at
-claymatias01@gmail.com. (Direct email and phone booking already work without this.)
+When someone finishes the form:
+
+1. Their answers are saved to [Netlify Forms](https://docs.netlify.com/forms/setup/)
+   (form name `application`) as a permanent record, viewable in the Netlify
+   dashboard under **Forms**.
+2. Their email app opens with a complete, pre-filled message — every question and
+   answer laid out, addressed to claymatias01@gmail.com — and the confirmation
+   screen shows a **"Send My Application to Clay"** button as well. Because the
+   message comes from the applicant's own address, Clay simply hits **reply** to
+   respond to them.
+
+Optional, for fully hands-off delivery (no applicant action needed): in the Netlify
+dashboard, open **Project configuration → Notifications → Form submission
+notifications**, add an **email notification** for the `application` form, and point
+it at claymatias01@gmail.com.
 
 ## Local development
 
