@@ -720,8 +720,9 @@
       <li><a href="#packages">Packages</a></li>
       <li><a href="#custom">Custom Program</a></li>
       <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="/schedule">Schedule</a></li>
     </ul>
-    <a href="#custom" class="nav-apply">Apply Now</a>
+    <a href="/schedule" class="nav-apply">Schedule a Call</a>
   </nav>
 
   <!-- ── HERO ── -->
@@ -1556,7 +1557,7 @@
     </div>
     <h2>The version of you<br>that <em>started</em> wins.</h2>
     <p>Book your free 30-minute intro call. No commitment, no pressure — just an honest conversation about where you want to go.</p>
-    <a href="mailto:clay@clayfit.com" class="btn-white">Book My Free Call</a>
+    <a href="/schedule" class="btn-white">Schedule a Call or Text</a>
   </section>
 
   <!-- ── FOOTER ── -->
@@ -1566,7 +1567,7 @@
     <div class="footer-social">
       <a href="#">Instagram</a>
       <a href="#">TikTok</a>
-      <a href="mailto:clay@clayfit.com">Email</a>
+      <a href="mailto:claymatias01@gmail.com">Email</a>
     </div>
   </footer>
 
