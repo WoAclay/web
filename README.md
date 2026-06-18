@@ -12,10 +12,13 @@ Marketing and client-intake site for Clay Fitness personal training.
 
 ## Booking & contact
 
-- **Phone / text:** (702) 906-5769
+- **Text to book:** (702) 906-5769 — one tap opens the visitor's messaging app with a
+  pre-filled booking message addressed to this number.
+- **Call:** (702) 906-5769
 - **Email:** claymatias01@gmail.com
 
-Both appear in the page's call-to-action, footer, and application confirmation.
+All three appear in the page's call-to-action and footer; the application confirmation
+screen offers text, call, and email.
 
 ## Application form
 
