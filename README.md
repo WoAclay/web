@@ -1,6 +1,6 @@
-# Clay Lifestyle Coaching
+# Dylan Matias Coaching
 
-Bilingual online personal training and body recomposition coaching site for Clay Matias.
+Bilingual ISSA-certified personal training site for Dylan Matias. In-person coaching in Denver at Gold's Gym and VASA Fitness, plus online coaching.
 
 The live homepage is `index.html`. Open that file through a static host or a local server; GitHub and most hosts will not treat `README.md` as the website.
 
@@ -21,4 +21,4 @@ Then visit `http://localhost:8080`.
 
 The six-step application posts to FormSubmit and delivers submissions to `claymatias01@gmail.com`. The first submission to a new FormSubmit address sends a one-time confirmation email to that inbox; confirm it so later applications are delivered.
 
-If the form cannot send, applicants can still email or call/text Clay from the footer.
+If the form cannot send, visitors can still email or call/text from the footer.
