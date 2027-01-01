@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Dylan Matias Coaching | Friendly Personal Training in Denver & Online</title>
+<title>Dylan Matias Coaching | Friendly Personal Training in Denver &amp; Online</title>
 <meta name="description" content="Bilingual ISSA-certified personal training with Dylan Matias. In-person coaching in Denver at Gold's Gym and VASA Fitness, plus online coaching for busy people and lifters who want a plan that fits real life." />
-<meta property="og:title" content="Dylan Matias Coaching | Friendly Personal Training in Denver & Online" />
+<meta property="og:title" content="Dylan Matias Coaching | Friendly Personal Training in Denver &amp; Online" />
 <meta property="og:description" content="Warm, bilingual coaching for beginners, busy working people, and lifters. Train in Denver or online — no pressure, just a plan that fits your life." />
 <meta property="og:type" content="website" />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&amp;family=Inter:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet" />
 <script>document.documentElement.classList.add('js');</script>
 <script type="application/ld+json">
 {
@@ -30,10 +30,15 @@
   <style>
     .reveal { opacity: 1 !important; transform: none !important; }
     .step-panel { display: block !important; margin-bottom: 28px; }
-    .step-nav { display: none !important; }
+    .step-nav { display: flex !important; }
+    .btn-back, #nextBtn { display: none !important; }
     #submitBtn { display: inline-block !important; }
     .nav-toggle { display: none !important; }
-    nav .navlinks { display: flex !important; }
+    nav { flex-wrap: wrap !important; }
+    nav .navlinks { display: flex !important; position: static !important; flex-wrap: wrap; gap: 12px 16px; }
+    @media (max-width: 720px) {
+      nav .navlinks { width: 100%; flex-direction: column; gap: 0; padding: 4px 0 0; background: transparent; border: 0; }
+    }
   </style>
 </noscript>
 <style>
@@ -70,6 +75,8 @@
   a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
     outline: 2px solid var(--gold); outline-offset: 2px;
   }
+  .skip-link { position: absolute; left: 12px; top: 0; transform: translateY(-120%); background: var(--gold); color: var(--ink); padding: 8px 12px; border-radius: 8px; z-index: 100; font-weight: 600; text-decoration: none; }
+  .skip-link:focus { transform: translateY(12px); }
 
   nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 24px; border-bottom: 1px solid var(--line);
     position: sticky; top: 0; background: rgba(20,17,13,0.88); backdrop-filter: blur(10px); z-index: 50; }
@@ -232,9 +239,16 @@
     .signature { padding: 28px 20px; }
     .app-shell { padding: 28px 20px; }
   }
+  .hp-field { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal, .js .reveal { opacity: 1; transform: none; transition: none; }
+    .btn-primary, .btn-secondary, nav a.cta, .phil-card, .price-card { transition: none; }
+  }
 </style>
 </head>
 <body id="top">
+<a class="skip-link" href="#apply">Skip to application</a>
 
 <nav>
   <a class="logo" href="#top"><div class="bars"><span></span><span></span><span></span></div>DYLAN MATIAS</a>
@@ -250,7 +264,7 @@
 </nav>
 
 <header class="hero reveal">
-  <span class="eyebrow">Hey, I'm Dylan · Denver & online · English & Spanish</span>
+  <span class="eyebrow">Hey, I'm Dylan · Denver &amp; online · English &amp; Spanish</span>
   <h1>You don't have to have it all figured out. <span class="hl">We'll start where you are.</span></h1>
   <p class="sub">I'm an ISSA-certified personal trainer, and I coach real people with real schedules. Whether you're brand-new to the gym or ready to level up your lifting, I'll meet you with a plan that feels doable — and someone in your corner.</p>
   <div class="ctas">
@@ -280,7 +294,7 @@
   <div class="meet">
     <div class="meet-card">
       <div class="hello">Come as you are.</div>
-      <p>ISSA-certified · Bilingual EN / ES<br />Based in Denver, CO<br />Gold's Gym & VASA Fitness<br />Online coaching available</p>
+      <p>ISSA-certified · Bilingual EN / ES<br />Based in Denver, CO<br />Gold's Gym &amp; VASA Fitness<br />Online coaching available</p>
     </div>
     <div class="meet-copy">
       <p>I work with everyday busy people and with lifters who want to get stronger. My style is encouraging, family-friendly, and pretty down to earth. You don't need a perfect routine, a gym selfie, or a six-pack goal to start.</p>
@@ -304,14 +318,14 @@
     <div class="price-card">
       <div class="tier">TIER I · STARTER</div><h3>The solid foundation</h3><div class="tagline">A friendly starting point if you're new and want a real plan</div>
       <div class="amount">$79<span> / month</span></div>
-      <ul><li>Custom 4-week training program</li><li>Calorie & macro starting targets</li><li>One 30-min check-in call / month</li><li>Exercise video library access</li><li>Text support (Mon–Fri)</li></ul>
+      <ul><li>Custom 4-week training program</li><li>Calorie &amp; macro starting targets</li><li>One 30-min check-in call / month</li><li>Exercise video library access</li><li>Text support (Mon–Fri)</li></ul>
       <a class="btn-secondary" href="#apply" style="text-align:center;">Get Started</a>
     </div>
     <div class="price-card popular">
       <span class="badge">MOST POPULAR</span>
       <div class="tier">TIER II · COACHED</div><h3>Real sessions, real results</h3><div class="tagline">More hands-on coaching around your goals and week</div>
       <div class="amount">$199<span> / mo · 4 sessions</span></div>
-      <ul><li>4 virtual or in-person sessions</li><li>Full periodized program</li><li>Culture-inclusive meal plan</li><li>Weekly progress check-ins</li><li>Form video reviews</li><li>Priority text & voice support</li></ul>
+      <ul><li>4 virtual or in-person sessions</li><li>Full periodized program</li><li>Culture-inclusive meal plan</li><li>Weekly progress check-ins</li><li>Form video reviews</li><li>Priority text &amp; voice support</li></ul>
       <a class="btn-primary" href="#apply" style="text-align:center;">Book This Package</a>
     </div>
     <div class="price-card">
@@ -321,9 +335,9 @@
       <a class="btn-secondary" href="#apply" style="text-align:center;">Go Remote</a>
     </div>
     <div class="price-card">
-      <div class="tier">SINGLE SESSION</div><h3>Shop & Eat Right</h3><div class="tagline">Grocery trip coaching, in person or live video</div>
+      <div class="tier">SINGLE SESSION</div><h3>Shop &amp; Eat Right</h3><div class="tagline">Grocery trip coaching, in person or live video</div>
       <div class="amount">$89<span> / one-time</span></div>
-      <ul><li>90-min store session or live video walkthrough</li><li>Label reading & smart swaps</li><li>Culturally adapted food choices</li><li>Budget-first strategies</li><li>Follow-up meal prep PDF</li></ul>
+      <ul><li>90-min store session or live video walkthrough</li><li>Label reading &amp; smart swaps</li><li>Culturally adapted food choices</li><li>Budget-first strategies</li><li>Follow-up meal prep PDF</li></ul>
       <a class="btn-secondary" href="#apply" style="text-align:center;">Book a Trip</a>
     </div>
     <div class="price-card">
@@ -347,12 +361,12 @@
   <p class="lead">If you want us to really settle in and build habits that last, this is the deeper option. Three months, a clear path, and coaching that stays with you the whole way.</p>
   <div class="signature">
     <div class="signature-months">
-      <div class="month-card"><div class="mnum">MONTH 01</div><h4>Assess & Build</h4>
-        <ul><li>Full body composition baseline</li><li>Movement & mobility screen</li><li>Custom foundational program launched</li><li>Cultural food audit — nothing eliminated</li><li>2 sessions + weekly calls</li></ul></div>
-      <div class="month-card"><div class="mnum">MONTH 02</div><h4>Push & Refine</h4>
-        <ul><li>Program progression & load increases</li><li>Nutrition adjustments based on data</li><li>Mid-point body comp reassessment</li><li>Grocery trip session</li><li>2 sessions + weekly calls</li></ul></div>
-      <div class="month-card"><div class="mnum">MONTH 03</div><h4>Peak & Sustain</h4>
-        <ul><li>Advanced phase training block</li><li>Final body comp assessment</li><li>Sustainability & maintenance roadmap</li><li>Independent training guide</li><li>2 sessions + exit strategy call</li></ul></div>
+      <div class="month-card"><div class="mnum">MONTH 01</div><h4>Assess &amp; Build</h4>
+        <ul><li>Full body composition baseline</li><li>Movement &amp; mobility screen</li><li>Custom foundational program launched</li><li>Cultural food audit — nothing eliminated</li><li>2 sessions + weekly calls</li></ul></div>
+      <div class="month-card"><div class="mnum">MONTH 02</div><h4>Push &amp; Refine</h4>
+        <ul><li>Program progression &amp; load increases</li><li>Nutrition adjustments based on data</li><li>Mid-point body comp reassessment</li><li>Grocery trip session</li><li>2 sessions + weekly calls</li></ul></div>
+      <div class="month-card"><div class="mnum">MONTH 03</div><h4>Peak &amp; Sustain</h4>
+        <ul><li>Advanced phase training block</li><li>Final body comp assessment</li><li>Sustainability &amp; maintenance roadmap</li><li>Independent training guide</li><li>2 sessions + exit strategy call</li></ul></div>
     </div>
     <div class="signature-invest">
       <div class="amount">$749<span>/ 3 months · $249.67/mo effective · payment plans available</span></div>
@@ -392,7 +406,10 @@
     <input type="hidden" name="_template" value="table" />
     <input type="hidden" name="_captcha" value="false" />
     <input type="hidden" name="_replyto" id="replyTo" value="" />
-    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+    <p class="hp-field">
+      <label for="honey">Leave this field empty</label>
+      <input type="text" id="honey" name="_honey" tabindex="-1" autocomplete="off" />
+    </p>
 
     <div class="app-progress" id="progressBar"></div>
 
@@ -412,7 +429,7 @@
       <div class="field"><label for="language">Preferred Language for Coaching</label>
         <select id="language" name="language"><option>English</option><option>Spanish (Español)</option><option>Both / Bilingual</option></select>
       </div>
-      <div class="field"><label for="location">Where are you based? (city/timezone)</label><input type="text" id="location" name="location" placeholder="City or timezone" /></div>
+      <div class="field"><label for="location">Where are you based? (city/timezone)</label><input type="text" id="location" name="location" autocomplete="address-level2" placeholder="City or timezone" /></div>
     </div>
 
     <div class="step-panel" data-step="2">
@@ -502,7 +519,7 @@
 
 <footer>
   <div class="eyebrow">DYLAN MATIAS COACHING</div>
-  <p>ISSA-certified · Denver in-person at Gold's Gym & VASA Fitness · Online coaching too</p>
+  <p>ISSA-certified · Denver in-person at Gold's Gym &amp; VASA Fitness · Online coaching too</p>
   <p><a href="mailto:claymatias01@gmail.com">claymatias01@gmail.com</a> · <a href="tel:+17029065769">(702) 906-5769</a> · <a href="sms:+17029065769">Text</a></p>
 </footer>
 
@@ -515,6 +532,8 @@
   const submitBtn = document.getElementById('submitBtn');
   const navToggle = document.getElementById('navToggle');
   const navLinks = document.getElementById('navLinks');
+
+  form.setAttribute('novalidate', '');
 
   for (let i = 0; i < totalSteps; i++) {
     const seg = document.createElement('div');
@@ -581,6 +600,7 @@
       currentStep = invalid.step;
       showStep(currentStep);
       invalid.field.reportValidity();
+      invalid.field.focus();
       return;
     }
 
@@ -595,7 +615,8 @@
         body: new FormData(form),
       });
       const payload = await response.json().catch(() => ({}));
-      if (!response.ok || payload.success === 'false' || payload.success === false) {
+      const delivered = payload.success === true || payload.success === 'true';
+      if (!response.ok || !delivered) {
         throw new Error(payload.message || 'Request failed');
       }
 
@@ -626,10 +647,51 @@
 
   showStep(1);
 
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } });
-  }, { threshold: 0.1 });
-  document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  function revealAll() {
+    document.querySelectorAll('.reveal').forEach((el) => el.classList.add('visible'));
+  }
+
+  function revealVisible() {
+    document.querySelectorAll('.reveal').forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight && rect.bottom > 0) el.classList.add('visible');
+    });
+  }
+
+  function revealHashTarget() {
+    const id = decodeURIComponent(location.hash.replace('#', ''));
+    if (!id) return;
+    const target = document.getElementById(id);
+    if (!target) return;
+    const reveal = target.classList.contains('reveal') ? target : target.closest('.reveal');
+    if (reveal) reveal.classList.add('visible');
+  }
+
+  if ('IntersectionObserver' in window) {
+    try {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.01, rootMargin: '80px 0px' });
+      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    } catch (err) {
+      revealAll();
+    }
+  } else {
+    revealAll();
+  }
+
+  revealHashTarget();
+  revealVisible();
+  window.addEventListener('hashchange', revealHashTarget);
+  window.addEventListener('load', () => {
+    revealHashTarget();
+    revealVisible();
+  });
 </script>
 
 </body>
